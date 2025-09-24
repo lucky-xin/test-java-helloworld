@@ -1,0 +1,25 @@
+server:
+  port: ${SERVER_PORT:3003}
+  undertow:
+    threads:
+      io: 32
+    direct-buffers: true
+  max-http-request-header-size: 3000
+
+spring:
+  application:
+    name: xzy-helloworld
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: ${SPRING_JACKSON_TIME_ZONE:GMT+8}
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - prometheus
